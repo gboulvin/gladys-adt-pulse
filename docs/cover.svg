@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b3a8c"/>
+  <circle cx="400" cy="200" r="150" fill="#124fb8"/>
+  <path d="M400 80 L510 120 V210 C510 275 462 318 400 345 C338 318 290 275 290 210 V120 Z" fill="#ffffff"/>
+  <path d="M400 105 L490 138 V210 C490 262 452 297 400 320 C348 297 310 262 310 210 V138 Z" fill="#e4002b"/>
+  <rect x="372" y="195" width="56" height="44" rx="6" fill="#ffffff"/>
+  <path d="M382 195 v-14 a18 18 0 0 1 36 0 v14" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <circle cx="400" cy="216" r="6" fill="#e4002b"/>
+  <text x="400" y="440" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" fill="#ffffff">ADT Pulse</text>
+  <text x="400" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#bcd0f5">Gladys Assistant</text>
+</svg>

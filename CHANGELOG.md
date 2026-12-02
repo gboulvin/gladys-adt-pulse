@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the ADT Pulse integration, created from the Gladys JavaScript template.
+- ADT Pulse cloud client (sign in, read the alarm state and sensors, arm / disarm).
+- Devices: the ADT alarm (mode feature, readable and writable) and one read-only device per sensor.
+- Scene triggers (alarm mode changed, alarm triggered, sensor state changed), scene actions (set the alarm mode, refresh the status) and the Alarm dashboard widget.
+- Descriptions and texts in English, French, German and Spanish; the integration is declared for the US and Canada (`countries`), cloud transport only.
+
+### Changed
+
+- SDK checked: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather driver, demo scene entries and demo widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-adt-pulse/commits/main
