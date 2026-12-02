@@ -1,45 +1,43 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the manifest
+// `config_schema`. Defaults MUST stay consistent with the manifest defaults.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+export const SITES = {
+  us: 'https://portal.adtpulse.com',
+  ca: 'https://portal-ca.adtpulse.com',
+};
+
+export const MIN_POLL_SECONDS = 30;
+export const MAX_POLL_SECONDS = 3600;
+
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  username: '',
+  password: '',
+  site: 'us', // 'us' | 'ca'
+  // Seconds between two reads of the Pulse portal. The portal is a web
+  // scraping target: a gentle default avoids getting the account throttled.
+  poll_frequency: 60,
 };
 
 /**
- * Merge the user config with the defaults.
+ * Merge the user config with the defaults and force the types (a form can
+ * send numbers as strings).
  * @param {Record<string, unknown>} raw config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
+  const poll = Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency);
   return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    username: String(raw.username ?? DEFAULT_CONFIG.username).trim(),
+    password: String(raw.password ?? DEFAULT_CONFIG.password),
+    site: raw.site in SITES ? raw.site : DEFAULT_CONFIG.site,
+    poll_frequency: Number.isFinite(poll)
+      ? Math.min(MAX_POLL_SECONDS, Math.max(MIN_POLL_SECONDS, poll))
+      : DEFAULT_CONFIG.poll_frequency,
   };
+}
+
+/** True when the credentials needed to reach the portal are present. */
+export function hasCredentials(config) {
+  return config.username !== '' && config.password !== '';
 }

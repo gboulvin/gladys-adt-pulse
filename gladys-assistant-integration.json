@@ -3,177 +3,470 @@
   "type": "device",
   "name": "ADT Pulse",
   "description": {
-    "en": "Alarmes ADT",
-    "fr": "Intégration ADT Pulse pour Gladys Assistant.",
-    "de": "ADT Pulse-Integration für Gladys Assistant.",
-    "es": "Integración de ADT Pulse para Gladys Assistant."
+    "en": "Arm, disarm and monitor your ADT alarm and its sensors through ADT Pulse",
+    "fr": "Armez, désarmez et surveillez votre alarme ADT et ses capteurs via ADT Pulse",
+    "de": "ADT-Alarmanlage und Sensoren über ADT Pulse scharf schalten und überwachen",
+    "es": "Arme, desarme y supervisa tu alarma ADT y sus sensores con ADT Pulse"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-adt-pulse:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-adt-pulse/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account you use on the ADT Pulse website. The integration reads the portal; it has no official API.",
+        "fr": "Connectez-vous avec le compte du site ADT Pulse. L'intégration lit le portail, il n'existe pas d'API officielle.",
+        "de": "Melden Sie sich mit dem Konto der ADT-Pulse-Website an. Die Integration liest das Portal, eine offizielle API gibt es nicht.",
+        "es": "Inicie sesión con la cuenta del sitio ADT Pulse. La integración lee el portal, no existe una API oficial."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://portal.adtpulse.com",
+          "label": {
+            "en": "ADT Pulse portal",
+            "fr": "Portail ADT Pulse",
+            "de": "ADT-Pulse-Portal",
+            "es": "Portal ADT Pulse"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "username",
+      "type": "text",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant",
+        "de": "Benutzername",
+        "es": "Usuario"
+      },
+      "description": {
+        "en": "Your ADT Pulse username (usually an e-mail address).",
+        "fr": "Votre identifiant ADT Pulse (souvent une adresse e-mail).",
+        "de": "Ihr ADT-Pulse-Benutzername (meist eine E-Mail-Adresse).",
+        "es": "Su usuario de ADT Pulse (normalmente un correo electrónico)."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      }
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "key": "password",
+      "type": "secret",
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      }
     },
     {
-      "key": "unit",
+      "key": "site",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
+      "default": "us",
+      "label": {
+        "en": "Portal",
+        "fr": "Portail",
+        "de": "Portal",
+        "es": "Portal"
+      },
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "us",
+          "label": {
+            "en": "United States",
+            "fr": "États-Unis",
+            "de": "Vereinigte Staaten",
+            "es": "Estados Unidos"
+          }
+        },
+        {
+          "value": "ca",
+          "label": {
+            "en": "Canada",
+            "fr": "Canada",
+            "de": "Kanada",
+            "es": "Canadá"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 60,
+      "min": 30,
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the portal is read, in seconds (30 minimum).",
+        "fr": "Fréquence de lecture du portail, en secondes (30 minimum).",
+        "de": "Wie oft das Portal gelesen wird, in Sekunden (mindestens 30).",
+        "es": "Frecuencia de lectura del portal, en segundos (mínimo 30)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      }
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "alarm_mode_changed",
+      "label": {
+        "en": "Alarm mode changed",
+        "fr": "Mode de l'alarme modifié",
+        "de": "Alarmmodus geändert",
+        "es": "Modo de la alarma cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The alarm was armed or disarmed.",
+        "fr": "L'alarme a été armée ou désarmée.",
+        "de": "Die Alarmanlage wurde scharf oder unscharf geschaltet.",
+        "es": "La alarma fue armada o desarmada."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "disarmed",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmée",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
+            },
+            {
+              "value": "home",
+              "label": {
+                "en": "Armed (home)",
+                "fr": "Armée (présence)",
+                "de": "Scharf (zuhause)",
+                "es": "Armada (en casa)"
+              }
+            },
+            {
+              "value": "away",
+              "label": {
+                "en": "Armed (away)",
+                "fr": "Armée (absence)",
+                "de": "Scharf (abwesend)",
+                "es": "Armada (ausente)"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "mode",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "alarm_triggered",
+      "label": {
+        "en": "Alarm triggered",
+        "fr": "Alarme déclenchée",
+        "de": "Alarm ausgelöst",
+        "es": "Alarma activada"
+      },
+      "description": {
+        "en": "The alarm went off.",
+        "fr": "L'alarme s'est déclenchée.",
+        "de": "Die Alarmanlage hat ausgelöst.",
+        "es": "La alarma se ha disparado."
+      },
+      "variables": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "zone_state_changed",
+      "label": {
+        "en": "Sensor state changed",
+        "fr": "État d'un capteur modifié",
+        "de": "Sensorstatus geändert",
+        "es": "Estado de un sensor cambiado"
+      },
+      "description": {
+        "en": "A door, window or motion sensor opened, closed or detected something.",
+        "fr": "Un capteur d'ouverture ou de mouvement s'est ouvert, fermé ou a détecté quelque chose.",
+        "de": "Ein Tür-, Fenster- oder Bewegungssensor hat geöffnet, geschlossen oder etwas erkannt.",
+        "es": "Un sensor de apertura o movimiento se abrió, cerró o detectó algo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
+        },
+        {
+          "key": "state",
+          "type": "multi_select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          },
+          "options": [
+            {
+              "value": "active",
+              "label": {
+                "en": "Open / active",
+                "fr": "Ouvert / actif",
+                "de": "Offen / aktiv",
+                "es": "Abierto / activo"
+              }
+            },
+            {
+              "value": "idle",
+              "label": {
+                "en": "Closed / idle",
+                "fr": "Fermé / au repos",
+                "de": "Geschlossen / ruhig",
+                "es": "Cerrado / en reposo"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "zone",
+          "type": "string",
+          "label": {
+            "en": "Sensor name",
+            "fr": "Nom du capteur",
+            "de": "Sensorname",
+            "es": "Nombre del sensor"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_alarm_mode",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Set the alarm mode",
+        "fr": "Régler le mode de l'alarme",
+        "de": "Alarmmodus setzen",
+        "es": "Cambiar el modo de la alarma"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Arm or disarm the ADT alarm.",
+        "fr": "Arme ou désarme l'alarme ADT.",
+        "de": "Schaltet die ADT-Alarmanlage scharf oder unscharf.",
+        "es": "Arma o desarma la alarma ADT."
+      },
       "fields": [
         {
-          "key": "device",
+          "key": "mode",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "default": "disarmed",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "options": [
+            {
+              "value": "disarmed",
+              "label": {
+                "en": "Disarmed",
+                "fr": "Désarmée",
+                "de": "Unscharf",
+                "es": "Desarmada"
+              }
+            },
+            {
+              "value": "home",
+              "label": {
+                "en": "Armed (home)",
+                "fr": "Armée (présence)",
+                "de": "Scharf (zuhause)",
+                "es": "Armada (en casa)"
+              }
+            },
+            {
+              "value": "away",
+              "label": {
+                "en": "Armed (away)",
+                "fr": "Armée (absence)",
+                "de": "Scharf (abwesend)",
+                "es": "Armada (ausente)"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Resulting mode",
+            "fr": "Mode obtenu",
+            "de": "Resultierender Modus",
+            "es": "Modo resultante"
+          }
+        },
+        {
+          "key": "success",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Mode applied",
+            "fr": "Mode appliqué",
+            "de": "Modus übernommen",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_status",
+      "timeout_seconds": 60,
+      "label": {
+        "en": "Refresh the alarm status",
+        "fr": "Rafraîchir l'état de l'alarme",
+        "de": "Alarmstatus aktualisieren",
+        "es": "Actualizar el estado de la alarma"
+      },
+      "description": {
+        "en": "Read the ADT Pulse portal now.",
+        "fr": "Lit le portail ADT Pulse immédiatement.",
+        "de": "Liest das ADT-Pulse-Portal sofort.",
+        "es": "Lee el portal ADT Pulse ahora."
+      },
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Current mode",
+            "fr": "Mode actuel",
+            "de": "Aktueller Modus",
+            "es": "Modo actual"
+          }
+        },
+        {
+          "key": "open_zones",
+          "type": "number",
+          "label": {
+            "en": "Open or active sensors",
+            "fr": "Capteurs ouverts ou actifs",
+            "de": "Offene oder aktive Sensoren",
+            "es": "Sensores abiertos o activos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "alarm_status",
+      "label": {
+        "en": "Alarm",
+        "fr": "Alarme",
+        "de": "Alarmanlage",
+        "es": "Alarma"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Alarm mode, open sensors and arm / disarm buttons.",
+        "fr": "Mode de l'alarme, capteurs ouverts et boutons armer / désarmer.",
+        "de": "Alarmmodus, offene Sensoren und Schaltflächen zum Scharf-/Unscharfschalten.",
+        "es": "Modo de la alarma, sensores abiertos y botones de armar / desarmar."
+      },
+      "icon": "shield",
+      "action_timeout_seconds": 60
     }
-  ]
+  ],
+  "countries": ["US", "CA"]
 }
