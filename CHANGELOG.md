@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - ADT Pulse cloud client (sign in, read the alarm state and sensors, arm / disarm).
@@ -29,4 +31,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather driver, demo scene entries and demo widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-adt-pulse/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-adt-pulse/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-adt-pulse/releases/tag/v1.1.0
