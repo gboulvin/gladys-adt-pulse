@@ -16,6 +16,10 @@ const ARM_PARAM = { [MODES.DISARMED]: 'off', [MODES.HOME]: 'stay', [MODES.AWAY]:
 
 const MAX_REDIRECTS = 5;
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request
+// gives up after this delay.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 export class PulseAuthError extends Error {
   constructor(message = 'ADT Pulse refused the credentials') {
     super(message);
@@ -91,7 +95,13 @@ export class PulseClient {
       if (this.cookies.size > 0) {
         headers.Cookie = [...this.cookies].map(([k, v]) => `${k}=${v}`).join('; ');
       }
-      const res = await this.fetch(url, { method, body, headers, redirect: 'manual' });
+      const res = await this.fetch(url, {
+        method,
+        body,
+        headers,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
       for (const line of res.headers.getSetCookie?.() ?? []) {
         const [pair] = line.split(';');
         const eq = pair.indexOf('=');

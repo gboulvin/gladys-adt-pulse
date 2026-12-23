@@ -93,3 +93,11 @@ test('setMode sends the arm command and refuses over an open sensor', async () =
   await assert.rejects(client.setMode('away'), /sensor is open/);
   await assert.rejects(client.setMode('bogus'), /Unknown alarm mode/);
 });
+
+test('every request carries a deadline', async () => {
+  const f = fakeFetch([{ match: 'summary.jsp', body: SUMMARY }]);
+  const client = new PulseClient({ username: 'u', password: 'p' }, f);
+  await client.request('/myhome/summary/summary.jsp');
+  assert.equal(f.calls.length, 1);
+  assert.ok(f.calls[0].init.signal instanceof AbortSignal);
+});
